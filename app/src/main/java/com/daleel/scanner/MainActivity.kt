@@ -124,7 +124,11 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable(Routes.SETTINGS) {
-                            SettingsScreen(geminiKey = geminiKey, onSaveKey = { app.settings.setGeminiKey(it) })
+                            SettingsScreen(
+                                geminiKey = geminiKey,
+                                onSaveKey = { app.settings.setGeminiKey(it) },
+                                onTestKey = { app.gemini.checkKey(it) },
+                            )
                         }
                         composable(
                             Routes.AI,

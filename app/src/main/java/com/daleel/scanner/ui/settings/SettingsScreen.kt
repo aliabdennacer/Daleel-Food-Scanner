@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,6 +22,8 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,14 +52,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.daleel.scanner.BuildConfig
 import com.daleel.scanner.R
+import com.daleel.scanner.data.KeyCheck
+import kotlinx.coroutines.launch
 import com.daleel.scanner.ui.theme.DaleelColors
 
 @Composable
-fun SettingsScreen(geminiKey: String, onSaveKey: (String) -> Unit) {
+fun SettingsScreen(geminiKey: String, onSaveKey: (String) -> Unit, onTestKey: suspend (String) -> KeyCheck) {
     val context = LocalContext.current
     var key by remember(geminiKey) { mutableStateOf(geminiKey) }
     var visible by remember { mutableStateOf(false) }
     var saved by remember { mutableStateOf(false) }
+    var testing by remember { mutableStateOf(false) }
+    var testResult by remember { mutableStateOf<KeyCheck?>(null) }
+    val scope = rememberCoroutineScope()
 
     Column(
         Modifier
@@ -95,6 +104,28 @@ fun SettingsScreen(geminiKey: String, onSaveKey: (String) -> Unit) {
                     TextButton(onClick = { key = ""; onSaveKey(""); saved = true }) { Text(stringResource(R.string.settings_remove)) }
                 }
                 if (saved) Text(stringResource(R.string.settings_saved), color = DaleelColors.Green, fontWeight = FontWeight.Bold)
+            }
+            OutlinedButton(
+                onClick = {
+                    testing = true
+                    testResult = null
+                    scope.launch {
+                        testResult = onTestKey(key)
+                        testing = false
+                    }
+                },
+                enabled = key.isNotBlank() && !testing,
+            ) {
+                if (testing) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp) else Text(stringResource(R.string.settings_test))
+            }
+            testResult?.let { r ->
+                val (text, good) = when (r) {
+                    is KeyCheck.Ok -> stringResource(R.string.settings_test_ok, r.model) to true
+                    is KeyCheck.Invalid -> stringResource(R.string.settings_test_fail, r.detail) to false
+                    is KeyCheck.Failed -> stringResource(R.string.settings_test_fail, r.detail) to false
+                    KeyCheck.Offline -> stringResource(R.string.ai_error_offline) to false
+                }
+                Text(text, color = if (good) DaleelColors.Green else Color(0xFFB2392D), fontWeight = FontWeight.Bold, fontSize = 13.sp)
             }
             TextButton(onClick = {
                 context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey")))

@@ -132,7 +132,7 @@
     <string name="ai_open_settings">افتح الإعدادات</string>
     <string name="ai_error_key">مفتاح Gemini غير صالح. تحقّق منه في الإعدادات.</string>
     <string name="ai_error_limit">تم بلوغ الحد المجاني لـ Gemini حاليًا. حاول بعد دقيقة أو غدًا.</string>
-    <string name="ai_error_generic">تعذّر على Gemini فحص هذه الصورة. تحقّق من الإنترنت وحاول مجددًا مع ظهور المنتج بوضوح.</string>
+    <string name="ai_error_generic">تعذّر على Gemini فحص هذه الصورة. حاول مجددًا بعد لحظة.</string>
     <string name="ai_not_product">لا يبدو هذا منتجًا غذائيًا أو تجميليًا. جرّب صورة أخرى.</string>
     <string name="ai_note_label">قرأ الذكاء الاصطناعي الملصق في صورتك. راجع التفاصيل إذا بدا شيء غير صحيح.</string>
     <string name="ai_note_known">تقدير بالذكاء الاصطناعي: تعرّف Gemini على المنتج واستخدم مكوّناته المعتادة. قد يختلف الملصق الفعلي.</string>
@@ -151,4 +151,10 @@
     <string name="settings_language">اللغة</string>
     <string name="settings_language_body">يتبع دليل لغة هاتفك. لتغييرها لدليل فقط: إعدادات أندرويد › التطبيقات › دليل › اللغة.</string>
     <string name="settings_version">دليل %1$s</string>
+    <string name="ai_error_offline">لا يوجد اتصال بالإنترنت. اتصل وحاول مجددًا.</string>
+    <string name="ai_error_photo">تعذّر التقاط الصورة. حاول مجددًا.</string>
+    <string name="ai_error_details">التفاصيل: %1$s</string>
+    <string name="settings_test">اختبر المفتاح</string>
+    <string name="settings_test_ok">مفتاحك يعمل. سيستخدم دليل %1$s.</string>
+    <string name="settings_test_fail">لم يعمل المفتاح: %1$s</string>
 </resources>

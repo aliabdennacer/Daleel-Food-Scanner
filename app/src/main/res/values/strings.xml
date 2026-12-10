@@ -132,7 +132,7 @@
     <string name="ai_open_settings">Open Settings</string>
     <string name="ai_error_key">Your Gemini key isn\'t valid. Check it in Settings.</string>
     <string name="ai_error_limit">The free Gemini limit is reached for now. Try again in a minute, or tomorrow.</string>
-    <string name="ai_error_generic">Gemini couldn\'t check this photo. Check your internet and try again with the product clearly in view.</string>
+    <string name="ai_error_generic">Gemini couldn\'t check this photo. Try again in a moment.</string>
     <string name="ai_not_product">This doesn\'t look like a food or cosmetic product. Try another photo.</string>
     <string name="ai_note_label">AI read the label in your photo. Check the details if something looks off.</string>
     <string name="ai_note_known">AI estimate: Gemini recognised this product and used its usual ingredients. The real label may differ.</string>
@@ -151,4 +151,10 @@
     <string name="settings_language">Language</string>
     <string name="settings_language_body">Daleel follows your phone\'s language. To change it just for Daleel: Android Settings › Apps › Daleel › Language.</string>
     <string name="settings_version">Daleel %1$s</string>
+    <string name="ai_error_offline">No internet connection. Connect and try again.</string>
+    <string name="ai_error_photo">Couldn\'t take the photo. Try again.</string>
+    <string name="ai_error_details">Details: %1$s</string>
+    <string name="settings_test">Test key</string>
+    <string name="settings_test_ok">Your key works. Daleel will use %1$s.</string>
+    <string name="settings_test_fail">The key didn\'t work: %1$s</string>
 </resources>

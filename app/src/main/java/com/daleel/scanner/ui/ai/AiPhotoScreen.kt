@@ -98,6 +98,7 @@ fun AiPhotoScreen(
 
     var working by remember { mutableStateOf(false) }
     var errorRes by remember { mutableStateOf<Int?>(null) }
+    var errorDetail by remember { mutableStateOf<String?>(null) }
     val imageCapture = remember { ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build() }
 
     if (apiKey.isEmpty()) {
@@ -116,22 +117,25 @@ fun AiPhotoScreen(
                 Modifier.padding(top = 20.dp).fillMaxWidth().aspectRatio(0.8f).border(3.dp, DaleelColors.Mint, RoundedCornerShape(20.dp)),
             )
             errorRes?.let {
-                Text(
-                    stringResource(it),
-                    color = Color.White,
-                    fontSize = 13.sp,
-                    modifier = Modifier.padding(top = 12.dp).clip(RoundedCornerShape(12.dp)).background(Color(0xFFB2392D)).padding(12.dp),
-                )
+                Column(
+                    Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFFB2392D)).padding(12.dp),
+                ) {
+                    Text(stringResource(it), color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    errorDetail?.let { d ->
+                        Text(stringResource(R.string.ai_error_details, d), color = Color.White.copy(alpha = 0.85f), fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
+                    }
+                }
             }
             Spacer(Modifier.weight(1f))
             Button(
                 onClick = {
                     working = true
                     errorRes = null
+                    errorDetail = null
                     takeJpeg(context, imageCapture) { jpeg ->
                         if (jpeg == null) {
                             working = false
-                            errorRes = R.string.ai_error_generic
+                            errorRes = R.string.ai_error_photo
                             return@takeJpeg
                         }
                         scope.launch {
@@ -145,9 +149,10 @@ fun AiPhotoScreen(
                                         onDone(product)
                                     }
                                 }
-                                AiOutcome.InvalidKey -> { working = false; errorRes = R.string.ai_error_key }
-                                AiOutcome.RateLimited -> { working = false; errorRes = R.string.ai_error_limit }
-                                AiOutcome.Failed -> { working = false; errorRes = R.string.ai_error_generic }
+                                is AiOutcome.InvalidKey -> { working = false; errorRes = R.string.ai_error_key; errorDetail = outcome.detail }
+                                is AiOutcome.RateLimited -> { working = false; errorRes = R.string.ai_error_limit; errorDetail = outcome.detail }
+                                AiOutcome.Offline -> { working = false; errorRes = R.string.ai_error_offline }
+                                is AiOutcome.Failed -> { working = false; errorRes = R.string.ai_error_generic; errorDetail = outcome.detail }
                             }
                         }
                     }
@@ -259,7 +264,13 @@ private fun takeJpeg(context: android.content.Context, imageCapture: ImageCaptur
 }
 
 private fun shrink(jpeg: ByteArray, rotation: Int): String? {
-    val original = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size) ?: return null
+    // Read the size first, then decode at a reduced size so a 12+ MP photo doesn't run out of memory.
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, bounds)
+    var sample = 1
+    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 1280) sample *= 2
+    val original = BitmapFactory.decodeByteArray(jpeg, 0, jpeg.size, BitmapFactory.Options().apply { inSampleSize = sample })
+        ?: return null
     val longSide = maxOf(original.width, original.height)
     val scale = if (longSide > 1280) 1280f / longSide else 1f
     val matrix = Matrix().apply {
