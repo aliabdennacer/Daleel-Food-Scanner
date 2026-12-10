@@ -38,6 +38,16 @@ data class Nutrients(
         get() = listOf(sugars, salt, saturatedFat, energyKcal, fibre, proteins).all { it == null }
 }
 
+/** Where a product's data came from, so the result screen can say how much to trust it. */
+@Serializable
+enum class Origin {
+    DATABASE,      // Open Food Facts / Open Beauty Facts
+    LABEL_PHOTO,   // text read on the phone from the user's label photo
+    AI_LABEL,      // Gemini read the label in the user's photo
+    AI_KNOWN,      // Gemini recognised the product and used its usual ingredients
+    AI_TYPICAL,    // Gemini used typical ingredients for this kind of product
+}
+
 data class Product(
     val barcode: String,
     val kind: ProductKind,
@@ -52,4 +62,5 @@ data class Product(
     val categoryTags: List<String> = emptyList(),
     val ingredientsText: String? = null,
     val ingredientTags: List<String> = emptyList(),
+    val origin: Origin = Origin.DATABASE,
 )

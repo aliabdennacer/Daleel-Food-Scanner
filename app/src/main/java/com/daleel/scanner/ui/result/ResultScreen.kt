@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Cake
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Eco
@@ -45,6 +46,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,6 +74,7 @@ import com.daleel.scanner.domain.IngredientFinding
 import com.daleel.scanner.domain.Level
 import com.daleel.scanner.domain.NutrientFinding
 import com.daleel.scanner.domain.NutrientType
+import com.daleel.scanner.domain.Origin
 import com.daleel.scanner.domain.Product
 import com.daleel.scanner.domain.ProductKind
 import com.daleel.scanner.domain.Rating
@@ -91,6 +94,7 @@ fun ResultScreen(
     barcode: String,
     onBack: () -> Unit,
     onPhotographLabel: () -> Unit,
+    onAiPhoto: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize().background(DaleelColors.Ground)) {
@@ -114,7 +118,12 @@ fun ResultScreen(
                     Text(stringResource(R.string.label_cta), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
                 }
                 Text(stringResource(R.string.label_cta_body), color = DaleelColors.Muted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall)
-                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.scan_another)) }
+                OutlinedButton(onClick = onAiPhoto, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Outlined.AutoAwesome, null)
+                    Spacer(Modifier.size(8.dp))
+                    Text(stringResource(R.string.ai_photo_cta))
+                }
+                TextButton(onClick = onBack) { Text(stringResource(R.string.scan_another)) }
             }
             ResultState.Failed -> CenterMessage(onBack) {
                 Icon(Icons.Outlined.CloudOff, null, tint = DaleelColors.Muted, modifier = Modifier.size(48.dp))
@@ -195,7 +204,15 @@ private fun ProductPage(
             }
         }
         item { ScoreCard(score) }
-        if (fromLabel) item { InfoNote(stringResource(R.string.label_result_note)) }
+        if (fromLabel) item {
+            val note = when (product.origin) {
+                Origin.AI_LABEL -> R.string.ai_note_label
+                Origin.AI_KNOWN -> R.string.ai_note_known
+                Origin.AI_TYPICAL -> R.string.ai_note_typical
+                else -> R.string.label_result_note
+            }
+            InfoNote(stringResource(note))
+        }
         item { Column { sections() } }
         item {
             Text(

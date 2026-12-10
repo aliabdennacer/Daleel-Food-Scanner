@@ -119,4 +119,36 @@
     <string name="label_retake">أعد التصوير</string>
     <string name="label_result_note">تم التقييم من صورة الملصق وحُفظ على هذا الهاتف.</string>
     <string name="label_product_default">منتجي</string>
+    <!-- AI product photo -->
+    <string name="tab_settings">الإعدادات</string>
+    <string name="ai_scan_cta">لا يوجد باركود؟ صوّر المنتج</string>
+    <string name="ai_photo_cta">صوّر المنتج بالذكاء الاصطناعي</string>
+    <string name="ai_title">صوّر المنتج</string>
+    <string name="ai_hint">صوّر واجهة العبوة، أو قائمة المكوّنات إن أمكن. يتعرّف Gemini على المنتج ويقيّمه دليل.</string>
+    <string name="ai_capture">افحص بالذكاء الاصطناعي</string>
+    <string name="ai_thinking">يفحص Gemini المنتج…</string>
+    <string name="ai_need_key_title">أضف مفتاح Gemini المجاني</string>
+    <string name="ai_need_key_body">يفحص Google Gemini صور المنتجات. احصل على مفتاح API مجاني والصقه في الإعدادات. يستغرق ذلك دقيقة.</string>
+    <string name="ai_open_settings">افتح الإعدادات</string>
+    <string name="ai_error_key">مفتاح Gemini غير صالح. تحقّق منه في الإعدادات.</string>
+    <string name="ai_error_limit">تم بلوغ الحد المجاني لـ Gemini حاليًا. حاول بعد دقيقة أو غدًا.</string>
+    <string name="ai_error_generic">تعذّر على Gemini فحص هذه الصورة. تحقّق من الإنترنت وحاول مجددًا مع ظهور المنتج بوضوح.</string>
+    <string name="ai_not_product">لا يبدو هذا منتجًا غذائيًا أو تجميليًا. جرّب صورة أخرى.</string>
+    <string name="ai_note_label">قرأ الذكاء الاصطناعي الملصق في صورتك. راجع التفاصيل إذا بدا شيء غير صحيح.</string>
+    <string name="ai_note_known">تقدير بالذكاء الاصطناعي: تعرّف Gemini على المنتج واستخدم مكوّناته المعتادة. قد يختلف الملصق الفعلي.</string>
+    <string name="ai_note_typical">تقدير بالذكاء الاصطناعي: المكوّنات معتادة لهذا النوع من المنتجات وليست مقروءة من ملصقه. اعتبر التقييم دليلًا تقريبيًا.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_ai_title">صور المنتجات بالذكاء الاصطناعي</string>
+    <string name="settings_ai_body">يستخدم الفئة المجانية من Google Gemini. يُحفظ مفتاحك على هذا الهاتف فقط. في الفئة المجانية، قد تستخدم Google الصور المرسلة لتحسين منتجاتها.</string>
+    <string name="settings_key_label">مفتاح Gemini API</string>
+    <string name="settings_get_key">احصل على مفتاح مجاني من aistudio.google.com</string>
+    <string name="settings_key_steps">سجّل الدخول بحساب Google، واضغط Create API key، ثم انسخ المفتاح والصقه أعلاه.</string>
+    <string name="settings_save">حفظ</string>
+    <string name="settings_saved">تم الحفظ</string>
+    <string name="settings_remove">حذف المفتاح</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_language_body">يتبع دليل لغة هاتفك. لتغييرها لدليل فقط: إعدادات أندرويد › التطبيقات › دليل › اللغة.</string>
+    <string name="settings_version">دليل %1$s</string>
 </resources>

@@ -51,6 +51,12 @@ class ResultViewModel(
     fun load() {
         _state.value = ResultState.Loading
         viewModelScope.launch {
+            // Products added from an AI photo have no real barcode: they only live on the phone.
+            if (barcode.startsWith(AI_PREFIX)) {
+                val local = localProducts.get(barcode)
+                if (local != null) show(local, fromLabel = true) else _state.value = ResultState.NotFound
+                return@launch
+            }
             when (val result = repository.lookup(barcode, kind, arabic)) {
                 is Lookup.Found -> show(result.product, fromLabel = false)
                 Lookup.NotFound -> {
@@ -91,6 +97,8 @@ class ResultViewModel(
     }
 
     companion object {
+        const val AI_PREFIX = "ai-"
+
         fun factory(
             repository: ProductRepository,
             history: HistoryStore,

@@ -2,6 +2,7 @@ package com.daleel.scanner.data
 
 import android.content.Context
 import com.daleel.scanner.domain.Nutrients
+import com.daleel.scanner.domain.Origin
 import com.daleel.scanner.domain.Product
 import com.daleel.scanner.domain.ProductKind
 import kotlinx.serialization.Serializable
@@ -23,6 +24,8 @@ private data class LocalProduct(
     val energyKcal: Double? = null,
     val fibre: Double? = null,
     val proteins: Double? = null,
+    val brand: String? = null,
+    val origin: Origin = Origin.LABEL_PHOTO,
 )
 
 class LocalProductStore(context: Context) {
@@ -43,6 +46,8 @@ class LocalProductStore(context: Context) {
             energyKcal = n.energyKcal,
             fibre = n.fibre,
             proteins = n.proteins,
+            brand = product.brand,
+            origin = product.origin,
         )
         prefs.edit().putString(product.barcode, json.encodeToString(local)).apply()
     }
@@ -58,12 +63,13 @@ class LocalProductStore(context: Context) {
             barcode = p.barcode,
             kind = p.kind,
             name = p.name,
-            brand = null,
+            brand = p.brand,
             quantity = null,
             imageUrl = null,
             nutrients = Nutrients(p.sugars, p.salt, p.saturatedFat, p.energyKcal, p.fibre, p.proteins),
             additiveTags = p.additiveTags,
             ingredientsText = p.ingredientsText,
+            origin = p.origin,
         )
     }
 }

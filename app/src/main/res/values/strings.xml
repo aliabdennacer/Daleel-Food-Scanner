@@ -119,4 +119,36 @@
     <string name="label_retake">Retake photos</string>
     <string name="label_result_note">Scored from your label photo and saved on this phone.</string>
     <string name="label_product_default">My product</string>
+    <!-- AI product photo -->
+    <string name="tab_settings">Settings</string>
+    <string name="ai_scan_cta">No barcode? Snap the product</string>
+    <string name="ai_photo_cta">Snap the product with AI</string>
+    <string name="ai_title">Snap the product</string>
+    <string name="ai_hint">Show the front of the pack, or the ingredients if you can. Gemini identifies it and Daleel scores it.</string>
+    <string name="ai_capture">Check with AI</string>
+    <string name="ai_thinking">Gemini is checking the product…</string>
+    <string name="ai_need_key_title">Add your free Gemini key</string>
+    <string name="ai_need_key_body">Product photos are checked by Google Gemini. Get a free API key and paste it in Settings. It takes a minute.</string>
+    <string name="ai_open_settings">Open Settings</string>
+    <string name="ai_error_key">Your Gemini key isn\'t valid. Check it in Settings.</string>
+    <string name="ai_error_limit">The free Gemini limit is reached for now. Try again in a minute, or tomorrow.</string>
+    <string name="ai_error_generic">Gemini couldn\'t check this photo. Check your internet and try again with the product clearly in view.</string>
+    <string name="ai_not_product">This doesn\'t look like a food or cosmetic product. Try another photo.</string>
+    <string name="ai_note_label">AI read the label in your photo. Check the details if something looks off.</string>
+    <string name="ai_note_known">AI estimate: Gemini recognised this product and used its usual ingredients. The real label may differ.</string>
+    <string name="ai_note_typical">AI estimate: the ingredients are typical for this kind of product, not read from its label. Treat the score as a rough guide.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_ai_title">AI product photos</string>
+    <string name="settings_ai_body">Uses Google Gemini\'s free tier. Your key is stored only on this phone. On the free tier, Google may use the photos you send to improve its products.</string>
+    <string name="settings_key_label">Gemini API key</string>
+    <string name="settings_get_key">Get a free key at aistudio.google.com</string>
+    <string name="settings_key_steps">Sign in with your Google account, tap Create API key, copy it, and paste it above.</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_saved">Saved</string>
+    <string name="settings_remove">Remove key</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_body">Daleel follows your phone\'s language. To change it just for Daleel: Android Settings › Apps › Daleel › Language.</string>
+    <string name="settings_version">Daleel %1$s</string>
 </resources>

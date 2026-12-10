@@ -35,6 +35,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.FlashOff
 import androidx.compose.material.icons.outlined.FlashOn
 import androidx.compose.material.icons.outlined.Inventory2
@@ -87,6 +88,7 @@ fun ScanScreen(
     lastScanned: HistoryEntry?,
     onBarcode: (String, ProductKind) -> Unit,
     onOpenEntry: (HistoryEntry) -> Unit,
+    onAiPhoto: (ProductKind) -> Unit,
 ) {
     val context = LocalContext.current
     var kind by rememberSaveable { mutableStateOf(ProductKind.FOOD) }
@@ -143,6 +145,19 @@ fun ScanScreen(
                     lineHeight = 19.sp,
                     textAlign = TextAlign.Center,
                 )
+                Row(
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.14f))
+                        .clickable { onAiPhoto(kind) }
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Icons.Outlined.AutoAwesome, contentDescription = null, tint = DaleelColors.Mint, modifier = Modifier.size(18.dp))
+                    Text(stringResource(R.string.ai_scan_cta), color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                }
             } else {
                 PermissionPrompt { permissionLauncher.launch(Manifest.permission.CAMERA) }
             }

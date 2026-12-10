@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.QrCodeScanner
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -16,6 +17,7 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
@@ -30,11 +32,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.daleel.scanner.domain.ProductKind
+import com.daleel.scanner.ui.ai.AiPhotoScreen
 import com.daleel.scanner.ui.history.HistoryScreen
 import com.daleel.scanner.ui.label.LabelScanScreen
 import com.daleel.scanner.ui.result.ResultScreen
 import com.daleel.scanner.ui.result.ResultViewModel
 import com.daleel.scanner.ui.scan.ScanScreen
+import com.daleel.scanner.ui.settings.SettingsScreen
 import com.daleel.scanner.ui.theme.DaleelColors
 import com.daleel.scanner.ui.theme.DaleelTheme
 
@@ -43,6 +47,9 @@ private object Routes {
     const val HISTORY = "history"
     const val RESULT = "result/{kind}/{barcode}"
     const val LABEL = "label/{kind}/{barcode}"
+    const val AI = "ai/{kind}/{barcode}"
+    const val SETTINGS = "settings"
+    fun ai(kind: ProductKind, barcode: String) = "ai/${kind.name}/$barcode"
     fun result(kind: ProductKind, barcode: String) = "result/${kind.name}/$barcode"
     fun label(kind: ProductKind, barcode: String) = "label/${kind.name}/$barcode"
 }
@@ -59,6 +66,7 @@ class MainActivity : ComponentActivity() {
                 val backStack by nav.currentBackStackEntryAsState()
                 val route = backStack?.destination?.route
                 val history by app.history.entries.collectAsStateWithLifecycle()
+                val geminiKey by app.settings.geminiKey.collectAsStateWithLifecycle()
 
                 fun openTab(target: String) = nav.navigate(target) {
                     popUpTo(nav.graph.findStartDestination().id) { saveState = true }
@@ -69,7 +77,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(
                     containerColor = DaleelColors.Ground,
                     bottomBar = {
-                        if (route == Routes.SCAN || route == Routes.HISTORY) {
+                        if (route == Routes.SCAN || route == Routes.HISTORY || route == Routes.SETTINGS) {
                             NavigationBar(containerColor = Color.White) {
                                 val colors = NavigationBarItemDefaults.colors(
                                     selectedIconColor = DaleelColors.Green,
@@ -90,6 +98,13 @@ class MainActivity : ComponentActivity() {
                                     label = { Text(stringResource(R.string.tab_history)) },
                                     colors = colors,
                                 )
+                                NavigationBarItem(
+                                    selected = route == Routes.SETTINGS,
+                                    onClick = { openTab(Routes.SETTINGS) },
+                                    icon = { Icon(Icons.Outlined.Settings, null) },
+                                    label = { Text(stringResource(R.string.tab_settings)) },
+                                    colors = colors,
+                                )
                             }
                         }
                     },
@@ -105,6 +120,40 @@ class MainActivity : ComponentActivity() {
                                 lastScanned = history.firstOrNull(),
                                 onBarcode = { code, kind -> nav.navigate(Routes.result(kind, code)) },
                                 onOpenEntry = { nav.navigate(Routes.result(it.kind, it.barcode)) },
+                                onAiPhoto = { kind -> nav.navigate(Routes.ai(kind, "new")) },
+                            )
+                        }
+                        composable(Routes.SETTINGS) {
+                            SettingsScreen(geminiKey = geminiKey, onSaveKey = { app.settings.setGeminiKey(it) })
+                        }
+                        composable(
+                            Routes.AI,
+                            arguments = listOf(
+                                navArgument("kind") { type = NavType.StringType },
+                                navArgument("barcode") { type = NavType.StringType },
+                            ),
+                        ) { entry ->
+                            val kind = runCatching { ProductKind.valueOf(entry.arguments?.getString("kind").orEmpty()) }
+                                .getOrDefault(ProductKind.FOOD)
+                            val given = entry.arguments?.getString("barcode").orEmpty()
+                            // From the Scan screen there is no barcode, so the product gets its own id.
+                            val barcode = remember(given) {
+                                if (given == "new" || given.isEmpty()) ResultViewModel.AI_PREFIX + System.currentTimeMillis() else given
+                            }
+                            AiPhotoScreen(
+                                kind = kind,
+                                barcode = barcode,
+                                apiKey = geminiKey,
+                                gemini = app.gemini,
+                                onBack = { nav.popBackStack() },
+                                onOpenSettings = { openTab(Routes.SETTINGS) },
+                                onDone = { product ->
+                                    app.localProducts.save(product)
+                                    nav.navigate(Routes.result(product.kind, product.barcode)) {
+                                        // From Scan: replace this screen. From "not found": replace that result too.
+                                        if (given == "new") popUpTo(Routes.AI) { inclusive = true } else popUpTo(Routes.RESULT) { inclusive = true }
+                                    }
+                                },
                             )
                         }
                         composable(Routes.HISTORY) {
@@ -129,6 +178,7 @@ class MainActivity : ComponentActivity() {
                                 barcode,
                                 onBack = { nav.popBackStack() },
                                 onPhotographLabel = { nav.navigate(Routes.label(kind, barcode)) },
+                                onAiPhoto = { nav.navigate(Routes.ai(kind, barcode)) },
                             )
                         }
                         composable(

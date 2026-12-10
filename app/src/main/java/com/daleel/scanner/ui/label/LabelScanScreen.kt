@@ -72,6 +72,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.daleel.scanner.R
 import com.daleel.scanner.domain.LabelParser
 import com.daleel.scanner.domain.Nutrients
+import com.daleel.scanner.domain.Origin
 import com.daleel.scanner.domain.Product
 import com.daleel.scanner.domain.ProductKind
 import com.daleel.scanner.ui.theme.DaleelColors
@@ -172,6 +173,7 @@ fun LabelScanScreen(
                             nutrients = if (isFood) Nutrients(d(sugars), d(salt), d(satFat), d(kcal), d(fibre), d(protein)) else Nutrients(),
                             additiveTags = if (isFood) LabelParser.additiveTags(ingredients) else emptyList(),
                             ingredientsText = ingredients.trim(),
+                            origin = Origin.LABEL_PHOTO,
                         )
                     )
                 },
