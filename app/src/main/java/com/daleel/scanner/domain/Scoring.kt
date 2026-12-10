@@ -11,9 +11,9 @@ enum class Rating { EXCELLENT, GOOD, LOW_IMPACT, LITTLE_HIGH, TOO_MUCH;
 
 data class NutrientFinding(val type: NutrientType, val value: Double, val rating: Rating)
 
-data class AdditiveFinding(val code: String, val name: String, val risk: Risk, val note: Bilingual?)
+data class AdditiveFinding(val code: String, val name: String, val risk: Risk, val note: Bilingual?, val source: String? = null)
 
-data class IngredientFinding(val name: String, val risk: Risk, val note: Bilingual)
+data class IngredientFinding(val name: String, val risk: Risk, val note: Bilingual, val source: String = "")
 
 data class FoodAnalysis(
     /** Null when the database has too little data to score the product. */
@@ -95,6 +95,7 @@ object FoodScoring {
                 name = rule?.name ?: code.uppercase(),
                 risk = rule?.risk ?: Risk.SAFE,
                 note = rule?.note,
+                source = rule?.source,
             )
         }.distinctBy { it.code }.sortedBy { it.risk.ordinal }
 
@@ -172,7 +173,7 @@ object CosmeticScoring {
     fun analyse(product: Product): CosmeticAnalysis {
         val findings = splitIngredients(product).map { name ->
             val rule = CosmeticIngredients.classify(name)
-            IngredientFinding(rule.name, rule.risk, rule.note)
+            IngredientFinding(rule.name, rule.risk, rule.note, rule.source)
         }.distinctBy { it.name.lowercase() }
 
         return CosmeticAnalysis(

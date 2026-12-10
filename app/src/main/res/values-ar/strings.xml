@@ -97,4 +97,6 @@
     <string name="no_score">لا يوجد تقييم بعد</string>
     <string name="no_score_body">لا تتوفّر بيانات غذائية أو مكوّنات كافية لتقييم هذا المنتج.</string>
     <string name="additive_no_known_risk">لا خطر معروف</string>
+    <string name="source_label">المصدر: %1$s</string>
+    <string name="ratings_reviewed">تستند التقييمات إلى مصادر EFSA وIARC والاتحاد الأوروبي وFDA، آخر مراجعة في ديسمبر 2026.</string>
 </resources>

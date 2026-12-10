@@ -65,8 +65,8 @@ class ScoringTest {
     }
 
     @Test
-    fun cosmetic_withParaben_isBad() {
-        val result = CosmeticScoring.analyse(cosmetic("Aqua, Glycerin, Butylparaben, Parfum, Phenoxyethanol"))
+    fun cosmetic_withBannedParaben_isBad() {
+        val result = CosmeticScoring.analyse(cosmetic("Aqua, Glycerin, Isobutylparaben, Parfum, Phenoxyethanol"))
         assertEquals(1, result.count(Risk.HIGH))
         assertEquals(1, result.count(Risk.MODERATE))
         assertEquals(Risk.HIGH, result.ingredients.first().risk)
@@ -83,6 +83,27 @@ class ScoringTest {
     fun shortKeys_matchWholeWordsOnly() {
         // "bha" must not match inside other words
         assertEquals(Risk.SAFE, CosmeticIngredients.classify("Sodium Bhatia Extract").risk)
-        assertEquals(Risk.HIGH, CosmeticIngredients.classify("BHA").risk)
+        assertEquals(Risk.MODERATE, CosmeticIngredients.classify("BHA").risk)
+    }
+
+    @Test
+    fun specificParabensMatchBeforeShorterNames() {
+        assertEquals(Risk.HIGH, CosmeticIngredients.classify("Isobutylparaben").risk)
+        assertEquals(Risk.MODERATE, CosmeticIngredients.classify("Butylparaben").risk)
+        assertEquals(Risk.LOW, CosmeticIngredients.classify("Methylparaben").risk)
+    }
+
+    @Test
+    fun reviewedRatings() {
+        assertEquals(Risk.HIGH, FoodAdditives.find("en:e127").second?.risk)   // FDA 2025
+        assertEquals(Risk.LOW, FoodAdditives.find("en:e955").second?.risk)    // EFSA 2026
+        assertEquals(Risk.HIGH, CosmeticIngredients.classify("Talc").risk)    // IARC 2A 2024
+        assertEquals(Risk.LOW, CosmeticIngredients.classify("BHT").risk)      // SCCS 2021
+    }
+
+    @Test
+    fun everyListedRuleHasASource() {
+        FoodAdditives.rules.values.forEach { assertTrue(it.name, it.source.isNotBlank()) }
+        CosmeticIngredients.rules.forEach { (_, rule) -> assertTrue(rule.name, rule.source.isNotBlank()) }
     }
 }

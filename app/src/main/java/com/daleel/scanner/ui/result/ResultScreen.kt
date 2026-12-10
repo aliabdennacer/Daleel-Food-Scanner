@@ -180,7 +180,7 @@ private fun ProductPage(
         item { Column { sections() } }
         item {
             Text(
-                stringResource(R.string.data_source),
+                stringResource(R.string.data_source) + " " + stringResource(R.string.ratings_reviewed),
                 color = DaleelColors.Muted,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 24.dp),
@@ -381,6 +381,7 @@ private fun AdditiveRow(f: AdditiveFinding, arabic: Boolean) {
                 style = MaterialTheme.typography.bodySmall,
                 color = DaleelColors.Muted,
             )
+            if (!f.source.isNullOrBlank()) SourceText(f.source)
         }
         RiskTag(f.risk)
     }
@@ -419,6 +420,17 @@ private fun NutrientRow(f: NutrientFinding) {
 
 private fun formatGrams(v: Double): String =
     if (v >= 10) String.format(Locale.US, "%.0f", v) else String.format(Locale.US, "%.1f", v).removeSuffix(".0")
+
+/** Where the rating comes from, e.g. "EFSA 2021" or "IARC 2B". Kept left-to-right in Arabic too. */
+@Composable
+private fun SourceText(source: String) {
+    Text(
+        stringResource(R.string.source_label, "\u2066$source\u2069"),
+        fontSize = 11.sp,
+        color = Color(0xFF6B7A72),
+        modifier = Modifier.padding(top = 2.dp),
+    )
+}
 
 @Composable
 private fun RiskTag(risk: Risk) {
@@ -493,6 +505,7 @@ private fun IngredientRow(f: IngredientFinding, arabic: Boolean) {
         Column(Modifier.weight(1f)) {
             Text(f.name, style = MaterialTheme.typography.bodyLarge)
             Text(f.note.pick(arabic), style = MaterialTheme.typography.bodySmall, color = DaleelColors.Muted)
+            if (f.source.isNotBlank()) SourceText(f.source)
         }
         RiskTag(f.risk)
     }

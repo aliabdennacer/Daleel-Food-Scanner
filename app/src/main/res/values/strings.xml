@@ -97,4 +97,6 @@
     <string name="no_score">No score yet</string>
     <string name="no_score_body">The database doesn\'t have enough nutrition or ingredient data to score this product.</string>
     <string name="additive_no_known_risk">No known risk</string>
+    <string name="source_label">Source: %1$s</string>
+    <string name="ratings_reviewed">Ratings are based on EFSA, IARC, EU and FDA sources, last reviewed December 2026.</string>
 </resources>

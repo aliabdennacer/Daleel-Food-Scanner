@@ -35,13 +35,26 @@ Products come from the free, open databases
 [Open Beauty Facts](https://world.openbeautyfacts.org) (ODbL licence).
 If a product is missing, it can be added there and Daleel will find it.
 
-## Important
+## How risk ratings are decided
 
-The additive and ingredient risk lists in
-`app/src/main/java/com/daleel/scanner/domain/RiskData.kt` are a simplified
-starter set for this first version. Have them reviewed by a nutrition and
-toxicology expert before a public release. Daleel gives general information,
-not medical advice.
+The additive and ingredient ratings in
+`app/src/main/java/com/daleel/scanner/domain/RiskData.kt` were reviewed by AI
+on 10 December 2026 against official sources: EFSA opinions, IARC Monographs,
+EU food-additive and cosmetics regulations (with SCCS opinions), EU REACH
+restrictions and FDA decisions. Every entry names its source, and the app shows
+it under each additive and ingredient.
+
+The same rule is used for every entry:
+
+| Rating | When |
+|---|---|
+| **High** | Banned or withdrawn by the EU or FDA for health reasons; IARC Group 1 or 2A; EU CMR 1A/1B; or releases a Group 1 carcinogen |
+| **Moderate** | Allowed but with a mandatory warning, a health-based restriction or partial ban, IARC Group 2B, or consistent signals from large human studies |
+| **Low** | Allowed and judged safe within limits by EFSA / SCCS; minor issues such as allergy or a laxative effect |
+| **Safe** | No concern identified (anything not listed) |
+
+Re-run the review when regulators publish new opinions. Daleel gives general
+information, not medical advice.
 
 ## Tech
 
