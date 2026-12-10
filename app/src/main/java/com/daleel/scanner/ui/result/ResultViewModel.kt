@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.daleel.scanner.data.HistoryEntry
 import com.daleel.scanner.data.HistoryStore
+import com.daleel.scanner.data.LocalProductStore
 import com.daleel.scanner.data.Lookup
 import com.daleel.scanner.data.ProductRepository
 import com.daleel.scanner.domain.CosmeticAnalysis
@@ -26,13 +27,15 @@ sealed interface ResultState {
     data object Loading : ResultState
     data object NotFound : ResultState
     data object Failed : ResultState
-    data class Food(val product: Product, val analysis: FoodAnalysis) : ResultState
-    data class Cosmetic(val product: Product, val analysis: CosmeticAnalysis) : ResultState
+    /** fromLabel: scored from the user's own label photo rather than the online database. */
+    data class Food(val product: Product, val analysis: FoodAnalysis, val fromLabel: Boolean = false) : ResultState
+    data class Cosmetic(val product: Product, val analysis: CosmeticAnalysis, val fromLabel: Boolean = false) : ResultState
 }
 
 class ResultViewModel(
     private val repository: ProductRepository,
     private val history: HistoryStore,
+    private val localProducts: LocalProductStore,
     private val barcode: String,
     private val kind: ProductKind,
     private val arabic: Boolean,
@@ -48,46 +51,55 @@ class ResultViewModel(
     fun load() {
         _state.value = ResultState.Loading
         viewModelScope.launch {
-            _state.value = when (val result = repository.lookup(barcode, kind, arabic)) {
-                is Lookup.Found -> {
-                    val product = result.product
-                    val (state, score) = withContext(Dispatchers.Default) {
-                        if (product.kind == ProductKind.FOOD) {
-                            val analysis = FoodScoring.analyse(product)
-                            ResultState.Food(product, analysis) to analysis.score
-                        } else {
-                            val analysis = CosmeticScoring.analyse(product)
-                            ResultState.Cosmetic(product, analysis) to analysis.score
-                        }
-                    }
-                    history.add(
-                        HistoryEntry(
-                            barcode = barcode,
-                            kind = product.kind,
-                            name = product.name,
-                            brand = product.brand,
-                            score = score,
-                            imageUrl = product.imageUrl,
-                            timestamp = System.currentTimeMillis(),
-                        )
-                    )
-                    state
+            when (val result = repository.lookup(barcode, kind, arabic)) {
+                is Lookup.Found -> show(result.product, fromLabel = false)
+                Lookup.NotFound -> {
+                    val local = localProducts.get(barcode)
+                    if (local != null) show(local, fromLabel = true) else _state.value = ResultState.NotFound
                 }
-                Lookup.NotFound -> ResultState.NotFound
-                is Lookup.Failed -> ResultState.Failed
+                is Lookup.Failed -> {
+                    // Offline: a product the user photographed still opens.
+                    val local = localProducts.get(barcode)
+                    if (local != null) show(local, fromLabel = true) else _state.value = ResultState.Failed
+                }
             }
         }
+    }
+
+    private suspend fun show(product: Product, fromLabel: Boolean) {
+        val (state, score) = withContext(Dispatchers.Default) {
+            if (product.kind == ProductKind.FOOD) {
+                val analysis = FoodScoring.analyse(product)
+                ResultState.Food(product, analysis, fromLabel) to analysis.score
+            } else {
+                val analysis = CosmeticScoring.analyse(product)
+                ResultState.Cosmetic(product, analysis, fromLabel) to analysis.score
+            }
+        }
+        history.add(
+            HistoryEntry(
+                barcode = barcode,
+                kind = product.kind,
+                name = product.name,
+                brand = product.brand,
+                score = score,
+                imageUrl = product.imageUrl,
+                timestamp = System.currentTimeMillis(),
+            )
+        )
+        _state.value = state
     }
 
     companion object {
         fun factory(
             repository: ProductRepository,
             history: HistoryStore,
+            localProducts: LocalProductStore,
             barcode: String,
             kind: ProductKind,
             arabic: Boolean,
         ): ViewModelProvider.Factory = viewModelFactory {
-            initializer { ResultViewModel(repository, history, barcode, kind, arabic) }
+            initializer { ResultViewModel(repository, history, localProducts, barcode, kind, arabic) }
         }
     }
 }

@@ -99,4 +99,24 @@
     <string name="additive_no_known_risk">No known risk</string>
     <string name="source_label">Source: %1$s</string>
     <string name="ratings_reviewed">Ratings are based on EFSA, IARC, EU and FDA sources, last reviewed December 2026.</string>
+    <!-- Label photo -->
+    <string name="label_cta">Photograph the label</string>
+    <string name="label_cta_body">Take a photo of the ingredients and we\'ll score it for you.</string>
+    <string name="label_step_ingredients">Ingredients list</string>
+    <string name="label_step_ingredients_hint">Fit the whole list in the frame, flat and well lit. English text works best.</string>
+    <string name="label_step_nutrition">Nutrition table</string>
+    <string name="label_step_nutrition_hint">Optional. Helps us score sugar, salt and fat.</string>
+    <string name="label_step_count">Step %1$d of %2$d</string>
+    <string name="label_capture">Take photo</string>
+    <string name="label_skip">Skip</string>
+    <string name="label_reading">Reading the label…</string>
+    <string name="label_nothing_read">We couldn\'t read any text. Try again with more light and the label flat.</string>
+    <string name="label_review_title">Check what we read</string>
+    <string name="label_review_body">Fix anything the camera got wrong, then see the score.</string>
+    <string name="label_name">Product name (optional)</string>
+    <string name="label_nutrition_title">Nutrition per 100 g</string>
+    <string name="label_see_score">See the score</string>
+    <string name="label_retake">Retake photos</string>
+    <string name="label_result_note">Scored from your label photo and saved on this phone.</string>
+    <string name="label_product_default">My product</string>
 </resources>

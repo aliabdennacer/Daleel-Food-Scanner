@@ -36,6 +36,7 @@
 |---|---|
 | **Instant barcode scan**<br>On-device scanning with CameraX and ML Kit. No account needed. Type the barcode by hand if the label is damaged. | **Food score out of 100**<br>Sugar, salt, saturated fat, calories, fibre and protein, plus every additive with its risk level and reason. |
 | **Cosmetic score out of 100**<br>Each ingredient rated from Safe to High, riskiest first, with the official source behind the rating. | **Halal check**<br>Flags gelatin, pork, alcohol, carmine (E120) and other ingredients to double-check. Not a certification. |
+| **Photograph the label**<br>Product not in the database? Snap the ingredients and nutrition table. Text is read on the phone, you check it, and Daleel scores it. | **Works offline for your own products**<br>Products you add by photo are saved on your phone and open from History, even without internet. |
 | **English and Arabic**<br>Full right-to-left layout. Follows the phone's language, or set it per app in Android settings. | **Scan history**<br>Your average score, Food / Cosmetics filters and every product you've scanned, kept on your phone. |
 
 ## How scores work
@@ -92,7 +93,7 @@ cd Daleel-Food-Scanner
 | Area | Choice |
 |---|---|
 | Language & UI | Kotlin 2.0 · Jetpack Compose · Material 3 |
-| Camera & scanning | CameraX · ML Kit barcode scanning (on-device) |
+| Camera & scanning | CameraX · ML Kit barcode scanning and text recognition (on-device) |
 | Data | Open Food Facts & Open Beauty Facts APIs · OkHttp · kotlinx.serialization |
 | Images | Coil |
 | CI | GitHub Actions — tests, APK build, automatic release |
@@ -110,7 +111,7 @@ app/src/main/java/com/daleel/scanner/
 - [x] Food and cosmetic scores with sourced risk ratings
 - [x] Halal check
 - [x] English and Arabic (RTL)
-- [ ] Photograph the label when a product isn't in the database
+- [x] Photograph the label when a product isn't in the database (on-device text reading)
 - [ ] Healthier alternatives in the same category
 - [ ] Personal profile: allergies, diet, pregnancy, sensitive skin
 - [ ] Search by name and compare two products

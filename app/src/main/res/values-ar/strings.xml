@@ -99,4 +99,24 @@
     <string name="additive_no_known_risk">لا خطر معروف</string>
     <string name="source_label">المصدر: %1$s</string>
     <string name="ratings_reviewed">تستند التقييمات إلى مصادر EFSA وIARC والاتحاد الأوروبي وFDA، آخر مراجعة في ديسمبر 2026.</string>
+    <!-- Label photo -->
+    <string name="label_cta">صوّر الملصق</string>
+    <string name="label_cta_body">التقط صورة لقائمة المكوّنات وسنقيّم المنتج لك.</string>
+    <string name="label_step_ingredients">قائمة المكوّنات</string>
+    <string name="label_step_ingredients_hint">اجعل القائمة كاملة داخل الإطار، مستوية وفي إضاءة جيدة. النص الإنجليزي يعمل بشكل أفضل.</string>
+    <string name="label_step_nutrition">جدول القيم الغذائية</string>
+    <string name="label_step_nutrition_hint">اختياري. يساعدنا في تقييم السكر والملح والدهون.</string>
+    <string name="label_step_count">الخطوة %1$d من %2$d</string>
+    <string name="label_capture">التقط الصورة</string>
+    <string name="label_skip">تخطٍّ</string>
+    <string name="label_reading">جارٍ قراءة الملصق…</string>
+    <string name="label_nothing_read">لم نتمكّن من قراءة أي نص. حاول مجددًا بإضاءة أفضل واجعل الملصق مستويًا.</string>
+    <string name="label_review_title">راجع ما قرأناه</string>
+    <string name="label_review_body">صحّح أي خطأ في القراءة، ثم اطّلع على التقييم.</string>
+    <string name="label_name">اسم المنتج (اختياري)</string>
+    <string name="label_nutrition_title">القيم الغذائية لكل 100 غ</string>
+    <string name="label_see_score">اعرض التقييم</string>
+    <string name="label_retake">أعد التصوير</string>
+    <string name="label_result_note">تم التقييم من صورة الملصق وحُفظ على هذا الهاتف.</string>
+    <string name="label_product_default">منتجي</string>
 </resources>

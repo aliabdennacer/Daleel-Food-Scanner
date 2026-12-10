@@ -31,6 +31,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.daleel.scanner.domain.ProductKind
 import com.daleel.scanner.ui.history.HistoryScreen
+import com.daleel.scanner.ui.label.LabelScanScreen
 import com.daleel.scanner.ui.result.ResultScreen
 import com.daleel.scanner.ui.result.ResultViewModel
 import com.daleel.scanner.ui.scan.ScanScreen
@@ -41,7 +42,9 @@ private object Routes {
     const val SCAN = "scan"
     const val HISTORY = "history"
     const val RESULT = "result/{kind}/{barcode}"
+    const val LABEL = "label/{kind}/{barcode}"
     fun result(kind: ProductKind, barcode: String) = "result/${kind.name}/$barcode"
+    fun label(kind: ProductKind, barcode: String) = "label/${kind.name}/$barcode"
 }
 
 class MainActivity : ComponentActivity() {
@@ -119,9 +122,37 @@ class MainActivity : ComponentActivity() {
                                 .getOrDefault(ProductKind.FOOD)
                             val arabic = LocalConfiguration.current.locales[0].language == "ar"
                             val vm: ResultViewModel = viewModel(
-                                factory = ResultViewModel.factory(app.repository, app.history, barcode, kind, arabic),
+                                factory = ResultViewModel.factory(app.repository, app.history, app.localProducts, barcode, kind, arabic),
                             )
-                            ResultScreen(vm, barcode, onBack = { nav.popBackStack() })
+                            ResultScreen(
+                                vm,
+                                barcode,
+                                onBack = { nav.popBackStack() },
+                                onPhotographLabel = { nav.navigate(Routes.label(kind, barcode)) },
+                            )
+                        }
+                        composable(
+                            Routes.LABEL,
+                            arguments = listOf(
+                                navArgument("kind") { type = NavType.StringType },
+                                navArgument("barcode") { type = NavType.StringType },
+                            ),
+                        ) { entry ->
+                            val barcode = entry.arguments?.getString("barcode").orEmpty()
+                            val kind = runCatching { ProductKind.valueOf(entry.arguments?.getString("kind").orEmpty()) }
+                                .getOrDefault(ProductKind.FOOD)
+                            LabelScanScreen(
+                                barcode = barcode,
+                                kind = kind,
+                                onBack = { nav.popBackStack() },
+                                onDone = { product ->
+                                    app.localProducts.save(product)
+                                    // Replace "not found" and this screen with a fresh result for the saved product.
+                                    nav.navigate(Routes.result(product.kind, barcode)) {
+                                        popUpTo(Routes.RESULT) { inclusive = true }
+                                    }
+                                },
+                            )
                         }
                     }
                 }

@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.Grass
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Inventory2
 import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.SearchOff
@@ -85,7 +86,12 @@ import com.daleel.scanner.ui.theme.colors
 import java.util.Locale
 
 @Composable
-fun ResultScreen(viewModel: ResultViewModel, barcode: String, onBack: () -> Unit) {
+fun ResultScreen(
+    viewModel: ResultViewModel,
+    barcode: String,
+    onBack: () -> Unit,
+    onPhotographLabel: () -> Unit,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize().background(DaleelColors.Ground)) {
         when (val s = state) {
@@ -97,7 +103,18 @@ fun ResultScreen(viewModel: ResultViewModel, barcode: String, onBack: () -> Unit
                 Icon(Icons.Outlined.SearchOff, null, tint = DaleelColors.Muted, modifier = Modifier.size(48.dp))
                 Text(stringResource(R.string.not_found_title), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.not_found_body, barcode), color = DaleelColors.Muted, textAlign = TextAlign.Center)
-                Button(onClick = onBack) { Text(stringResource(R.string.scan_another)) }
+                Button(
+                    onClick = onPhotographLabel,
+                    shape = RoundedCornerShape(18.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = DaleelColors.Green),
+                    modifier = Modifier.fillMaxWidth().height(56.dp),
+                ) {
+                    Icon(Icons.Outlined.PhotoCamera, null)
+                    Spacer(Modifier.size(10.dp))
+                    Text(stringResource(R.string.label_cta), fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                }
+                Text(stringResource(R.string.label_cta_body), color = DaleelColors.Muted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall)
+                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.scan_another)) }
             }
             ResultState.Failed -> CenterMessage(onBack) {
                 Icon(Icons.Outlined.CloudOff, null, tint = DaleelColors.Muted, modifier = Modifier.size(48.dp))
@@ -105,8 +122,8 @@ fun ResultScreen(viewModel: ResultViewModel, barcode: String, onBack: () -> Unit
                 Text(stringResource(R.string.error_body), color = DaleelColors.Muted, textAlign = TextAlign.Center)
                 Button(onClick = viewModel::load) { Text(stringResource(R.string.retry)) }
             }
-            is ResultState.Food -> ProductPage(s.product, s.analysis.score, onBack) { FoodSections(s.analysis) }
-            is ResultState.Cosmetic -> ProductPage(s.product, s.analysis.score, onBack) { CosmeticSections(s.analysis) }
+            is ResultState.Food -> ProductPage(s.product, s.analysis.score, s.fromLabel, onBack) { FoodSections(s.analysis) }
+            is ResultState.Cosmetic -> ProductPage(s.product, s.analysis.score, s.fromLabel, onBack) { CosmeticSections(s.analysis) }
         }
     }
 }
@@ -137,6 +154,7 @@ private fun BackButton(onBack: () -> Unit) {
 private fun ProductPage(
     product: Product,
     score: Int?,
+    fromLabel: Boolean,
     onBack: () -> Unit,
     sections: @Composable () -> Unit,
 ) {
@@ -177,6 +195,7 @@ private fun ProductPage(
             }
         }
         item { ScoreCard(score) }
+        if (fromLabel) item { InfoNote(stringResource(R.string.label_result_note)) }
         item { Column { sections() } }
         item {
             Text(
