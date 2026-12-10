@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Daleel — scan food and cosmetics, know what's inside">
+  <defs>
+    <clipPath id="screenA"><rect x="0" y="0" width="250" height="520" rx="30"/></clipPath>
+    <clipPath id="screenB"><rect x="0" y="0" width="230" height="478" rx="28"/></clipPath>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#FFFFFF" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="#0D1A14"/>
+  <rect width="1280" height="640" fill="url(#dots)"/>
+  <circle cx="1030" cy="330" r="300" fill="#0F6B4B" fill-opacity="0.35"/>
+
+  <!-- Left: brand -->
+  <g font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="96" y="112" width="84" height="84" rx="22" fill="#0F6B4B"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" transform="translate(96 112) scale(0.778)">
+      <path d="M34,44 L34,38 Q34,34 38,34 L44,34 M64,34 L70,34 Q74,34 74,38 L74,44 M74,64 L74,70 Q74,74 70,74 L64,74 M44,74 L38,74 Q34,74 34,70 L34,64"/>
+      <path stroke-width="3" d="M43,45 L43,63 M49,45 L49,63 M55,45 L55,63 M60,45 L60,55"/>
+    </g>
+    <circle cx="146.5" cy="158.7" r="3.2" fill="#5EE0A1"/>
+
+    <text x="200" y="176" font-size="64" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">Daleel</text>
+    <text x="410" y="176" font-size="44" font-weight="700" fill="#5EE0A1" font-family="'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif">دليل</text>
+
+    <text x="96" y="290" font-size="46" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Scan food &amp; cosmetics.</text>
+    <text x="96" y="348" font-size="46" font-weight="800" fill="#5EE0A1" letter-spacing="-1">Know what’s inside.</text>
+    <text x="96" y="404" font-size="21" fill="#B7C9C0">A health score out of 100, the additives and ingredients</text>
+    <text x="96" y="434" font-size="21" fill="#B7C9C0">to watch, and a halal check. In English and Arabic.</text>
+
+    <g font-size="16" font-weight="700">
+      <rect x="96" y="482" width="78" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="135" y="506" text-anchor="middle" fill="#FFFFFF">Food</text>
+      <rect x="184" y="482" width="118" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="243" y="506" text-anchor="middle" fill="#FFFFFF">Cosmetics</text>
+      <rect x="312" y="482" width="130" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="377" y="506" text-anchor="middle" fill="#FFFFFF">Halal check</text>
+      <rect x="452" y="482" width="104" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.18"/>
+      <text x="504" y="506" text-anchor="middle" fill="#FFFFFF">EN · <tspan font-family="'Noto Sans Arabic', 'Segoe UI', Tahoma, sans-serif">عربي</tspan></text>
+    </g>
+  </g>
+
+  <!-- Phone A: food result -->
+  <g transform="translate(760 64)" filter="url(#shadow)" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="-8" y="-8" width="266" height="536" rx="38" fill="#1C2722"/>
+    <g clip-path="url(#screenA)">
+      <rect width="250" height="520" fill="#F5F6F2"/>
+      <path d="M0 0 H250 V150 Q250 168 232 168 H18 Q0 168 0 150 Z" fill="#F3EEE3"/>
+      <rect x="95" y="42" width="60" height="78" rx="8" fill="#E7A84A"/>
+      <rect x="102" y="32" width="46" height="16" rx="4" fill="#8C5A1E"/>
+      <rect x="104" y="66" width="42" height="30" rx="5" fill="#FFF6E6"/>
+      <text x="16" y="194" font-size="9" font-weight="600" fill="#5B6B63">Morning Grove · 500 g</text>
+      <text x="16" y="214" font-size="16" font-weight="800" fill="#14201A">Honey Oat Granola</text>
+      <rect x="12" y="228" width="226" height="78" rx="16" fill="#FFFFFF"/>
+      <circle cx="50" cy="267" r="24" fill="none" stroke="#F1E4D6" stroke-width="7"/>
+      <circle cx="50" cy="267" r="24" fill="none" stroke="#F08A24" stroke-width="7" stroke-linecap="round" stroke-dasharray="51 151" transform="rotate(-90 50 267)"/>
+      <text x="50" y="273" text-anchor="middle" font-size="17" font-weight="800" fill="#14201A">34</text>
+      <text x="88" y="262" font-size="15" font-weight="800" fill="#A8520A">Poor</text>
+      <text x="88" y="279" font-size="8.5" fill="#4A5A52">High in sugar, with 3 additives.</text>
+      <text x="16" y="332" font-size="11" font-weight="800" fill="#14201A">Negatives</text>
+      <rect x="12" y="340" width="226" height="102" rx="14" fill="#FFFFFF"/>
+      <g font-size="9.5">
+        <rect x="22" y="349" width="22" height="22" rx="7" fill="#FBEDE7"/>
+        <text x="52" y="364" font-weight="700" fill="#14201A">Additives</text><text x="212" y="364" text-anchor="end" font-weight="700" fill="#14201A">3</text><circle cx="224" cy="361" r="4" fill="#D63B2F"/>
+        <rect x="22" y="381" width="22" height="22" rx="7" fill="#FBEDE7"/>
+        <text x="52" y="396" font-weight="700" fill="#14201A">Sugar</text><text x="212" y="396" text-anchor="end" font-weight="700" fill="#14201A">24 g</text><circle cx="224" cy="393" r="4" fill="#D63B2F"/>
+        <rect x="22" y="413" width="22" height="22" rx="7" fill="#FBEDE7"/>
+        <text x="52" y="428" font-weight="700" fill="#14201A">Saturated fat</text><text x="212" y="428" text-anchor="end" font-weight="700" fill="#14201A">4.1 g</text><circle cx="224" cy="425" r="4" fill="#F08A24"/>
+      </g>
+      <text x="16" y="466" font-size="11" font-weight="800" fill="#14201A">Positives</text>
+      <rect x="12" y="474" width="226" height="60" rx="14" fill="#FFFFFF"/>
+      <rect x="22" y="483" width="22" height="22" rx="7" fill="#E3F3EA"/>
+      <text x="52" y="498" font-size="9.5" font-weight="700" fill="#14201A">Fibre</text><text x="212" y="498" text-anchor="end" font-size="9.5" font-weight="700" fill="#14201A">8.2 g</text><circle cx="224" cy="495" r="4" fill="#1E8E4E"/>
+    </g>
+  </g>
+
+  <!-- Phone B: scanner -->
+  <g transform="translate(990 150)" filter="url(#shadow)" font-family="Inter, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect x="-8" y="-8" width="246" height="494" rx="36" fill="#1C2722"/>
+    <g clip-path="url(#screenB)">
+      <rect width="230" height="478" fill="#16211C"/>
+      <circle cx="115" cy="190" r="170" fill="#2B3631"/>
+      <rect x="45" y="26" width="140" height="28" rx="14" fill="#FFFFFF" fill-opacity="0.14"/>
+      <rect x="48" y="29" width="62" height="22" rx="11" fill="#FFFFFF"/>
+      <text x="79" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14201A">Food</text>
+      <text x="147" y="44" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">Cosmetics</text>
+      <text x="115" y="96" text-anchor="middle" font-size="10" font-weight="600" fill="#FFFFFF" fill-opacity="0.85">Point at a barcode</text>
+      <g fill="none" stroke="#5EE0A1" stroke-width="3.5" stroke-linecap="round">
+        <path d="M35 136 V124 Q35 112 47 112 H59"/>
+        <path d="M171 112 H183 Q195 112 195 124 V136"/>
+        <path d="M195 214 V226 Q195 238 183 238 H171"/>
+        <path d="M59 238 H47 Q35 238 35 226 V214"/>
+      </g>
+      <g fill="#FFFFFF" fill-opacity="0.55">
+        <rect x="62" y="140" width="4" height="58"/><rect x="70" y="140" width="2" height="58"/><rect x="76" y="140" width="6" height="58"/><rect x="86" y="140" width="2" height="58"/><rect x="92" y="140" width="4" height="58"/><rect x="100" y="140" width="2" height="58"/><rect x="106" y="140" width="7" height="58"/><rect x="117" y="140" width="2" height="58"/><rect x="123" y="140" width="4" height="58"/><rect x="131" y="140" width="2" height="58"/><rect x="137" y="140" width="6" height="58"/><rect x="147" y="140" width="2" height="58"/><rect x="153" y="140" width="4" height="58"/><rect x="161" y="140" width="6" height="58"/>
+      </g>
+      <rect x="48" y="172" width="134" height="2.5" rx="1" fill="#5EE0A1"/>
+      <rect x="12" y="356" width="206" height="62" rx="16" fill="#FFFFFF"/>
+      <rect x="22" y="366" width="42" height="42" rx="11" fill="#F3EEE3"/>
+      <rect x="34" y="374" width="18" height="26" rx="3" fill="#E7A84A"/>
+      <text x="74" y="380" font-size="8" font-weight="600" fill="#5B6B63">Just scanned</text>
+      <text x="74" y="394" font-size="11" font-weight="800" fill="#14201A">Honey Oat Granola</text>
+      <circle cx="78" cy="405" r="3.5" fill="#F08A24"/>
+      <text x="86" y="408" font-size="9" font-weight="800" fill="#A8520A">34 · Poor</text>
+      <rect x="0" y="430" width="230" height="48" fill="#FFFFFF"/>
+      <circle cx="72" cy="448" r="9" fill="#E3F3EA"/>
+      <text x="72" y="470" text-anchor="middle" font-size="8" font-weight="700" fill="#0F6B4B">Scan</text>
+      <circle cx="158" cy="448" r="9" fill="none" stroke="#5B6B63" stroke-width="1.6"/>
+      <text x="158" y="470" text-anchor="middle" font-size="8" font-weight="600" fill="#5B6B63">History</text>
+    </g>
+  </g>
+</svg>
