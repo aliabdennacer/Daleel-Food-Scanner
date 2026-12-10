@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daleel</string>
+
+    <!-- Navigation -->
+    <string name="tab_scan">Scan</string>
+    <string name="tab_history">History</string>
+    <string name="back">Back</string>
+
+    <!-- Scan -->
+    <string name="mode_food">Food</string>
+    <string name="mode_cosmetics">Cosmetics</string>
+    <string name="scan_prompt">Point at a barcode</string>
+    <string name="scan_hint_food">We check additives, sugar, salt and fat, and score it out of 100.</string>
+    <string name="scan_hint_cosmetic">We check every ingredient for known health risks, and score it out of 100.</string>
+    <string name="flash">Flash</string>
+    <string name="manual_entry">Type barcode manually</string>
+    <string name="manual_title">Enter barcode</string>
+    <string name="manual_hint">Barcode number</string>
+    <string name="search">Search</string>
+    <string name="cancel">Cancel</string>
+    <string name="last_scanned">Just scanned</string>
+    <string name="camera_permission_title">Camera access needed</string>
+    <string name="camera_permission_body">Daleel uses the camera only to read barcodes. Nothing is recorded.</string>
+    <string name="camera_permission_grant">Allow camera</string>
+
+    <!-- Result states -->
+    <string name="loading">Looking up the product…</string>
+    <string name="not_found_title">Product not found</string>
+    <string name="not_found_body">Barcode %1$s isn\'t in the database yet. You can add it at openfoodfacts.org so everyone benefits.</string>
+    <string name="error_title">Couldn\'t connect</string>
+    <string name="error_body">Check your internet connection and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="scan_another">Scan another product</string>
+    <string name="unknown_product">Unnamed product</string>
+
+    <!-- Levels -->
+    <string name="level_excellent">Excellent</string>
+    <string name="level_good">Good</string>
+    <string name="level_poor">Poor</string>
+    <string name="level_bad">Bad</string>
+    <string name="verdict_excellent">A great choice. Enjoy it.</string>
+    <string name="verdict_good">A good choice overall.</string>
+    <string name="verdict_poor">Fine now and then. See the details below.</string>
+    <string name="verdict_bad">Best avoided. Look at the details below.</string>
+    <string name="out_of_100">/100</string>
+
+    <!-- Food -->
+    <string name="negatives">Negatives</string>
+    <string name="positives">Positives</string>
+    <string name="additives">Additives</string>
+    <string name="sugar">Sugar</string>
+    <string name="salt">Salt</string>
+    <string name="sat_fat">Saturated fat</string>
+    <string name="calories">Calories</string>
+    <string name="fibre">Fibre</string>
+    <string name="protein">Protein</string>
+    <string name="organic">Organic</string>
+    <string name="organic_yes">Certified organic</string>
+    <string name="rating_excellent">Excellent amount</string>
+    <string name="rating_good">Good amount</string>
+    <string name="rating_low_impact">Low impact</string>
+    <string name="rating_little_high">A little high</string>
+    <string name="rating_too_much">Too much</string>
+    <string name="additives_found">%1$d found</string>
+    <string name="additives_none">No additives</string>
+    <string name="food_method">Score = nutrition 60%% · additives 30%% · organic 10%%. A high-risk additive caps the score at 49.</string>
+    <string name="unit_g">%1$s g</string>
+    <string name="unit_kcal">%1$s kcal</string>
+
+    <!-- Cosmetics -->
+    <string name="ingredients">Ingredients</string>
+    <string name="riskiest_first">Riskiest first</string>
+    <string name="risk_high">High</string>
+    <string name="risk_moderate">Moderate</string>
+    <string name="risk_low">Low</string>
+    <string name="risk_safe">Safe</string>
+    <string name="cosmetic_method">The score depends on the riskiest ingredients in the product.</string>
+    <string name="no_ingredients">No ingredient list available for this product.</string>
+
+    <!-- Halal -->
+    <string name="halal_title">Halal check</string>
+    <string name="halal_flags">Check these ingredients</string>
+    <string name="halal_ok">No common non-halal ingredients found.</string>
+    <string name="halal_disclaimer">This is not a halal certification. Check the pack for a certification logo.</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="history_empty">Your scanned products will appear here.</string>
+    <string name="history_average">Your average</string>
+    <string name="history_count">products scanned</string>
+    <string name="filter_all">All</string>
+    <string name="kind_food">Food</string>
+    <string name="kind_cosmetic">Cosmetic</string>
+
+    <string name="data_source">Product data: Open Food Facts and Open Beauty Facts (ODbL).</string>
+    <string name="no_score">No score yet</string>
+    <string name="no_score_body">The database doesn\'t have enough nutrition or ingredient data to score this product.</string>
+    <string name="additive_no_known_risk">No known risk</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="daleel_green">#0F6B4B</color>
+    <color name="daleel_ground">#F5F6F2</color>
+
+    <style name="Theme.Daleel" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/daleel_ground</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

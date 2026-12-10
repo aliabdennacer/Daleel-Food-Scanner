@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">دليل</string>
+
+    <!-- Navigation -->
+    <string name="tab_scan">مسح</string>
+    <string name="tab_history">السجل</string>
+    <string name="back">رجوع</string>
+
+    <!-- Scan -->
+    <string name="mode_food">أغذية</string>
+    <string name="mode_cosmetics">مستحضرات تجميل</string>
+    <string name="scan_prompt">وجّه الكاميرا نحو الباركود</string>
+    <string name="scan_hint_food">نفحص المضافات والسكر والملح والدهون، ونعطي المنتج تقييمًا من 100.</string>
+    <string name="scan_hint_cosmetic">نفحص كل مكوّن بحثًا عن المخاطر الصحية المعروفة، ونعطي المنتج تقييمًا من 100.</string>
+    <string name="flash">الفلاش</string>
+    <string name="manual_entry">إدخال الباركود يدويًا</string>
+    <string name="manual_title">أدخل الباركود</string>
+    <string name="manual_hint">رقم الباركود</string>
+    <string name="search">بحث</string>
+    <string name="cancel">إلغاء</string>
+    <string name="last_scanned">آخر منتج</string>
+    <string name="camera_permission_title">نحتاج إلى الكاميرا</string>
+    <string name="camera_permission_body">يستخدم دليل الكاميرا لقراءة الباركود فقط، ولا يسجّل أي شيء.</string>
+    <string name="camera_permission_grant">السماح بالكاميرا</string>
+
+    <!-- Result states -->
+    <string name="loading">جارٍ البحث عن المنتج…</string>
+    <string name="not_found_title">المنتج غير موجود</string>
+    <string name="not_found_body">الباركود %1$s غير موجود في قاعدة البيانات بعد. يمكنك إضافته على openfoodfacts.org ليستفيد الجميع.</string>
+    <string name="error_title">تعذّر الاتصال</string>
+    <string name="error_body">تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.</string>
+    <string name="retry">حاول مرة أخرى</string>
+    <string name="scan_another">امسح منتجًا آخر</string>
+    <string name="unknown_product">منتج بدون اسم</string>
+
+    <!-- Levels -->
+    <string name="level_excellent">ممتاز</string>
+    <string name="level_good">جيد</string>
+    <string name="level_poor">ضعيف</string>
+    <string name="level_bad">سيئ</string>
+    <string name="verdict_excellent">اختيار رائع، استمتع به.</string>
+    <string name="verdict_good">اختيار جيد بشكل عام.</string>
+    <string name="verdict_poor">لا بأس به من حين لآخر. اطّلع على التفاصيل أدناه.</string>
+    <string name="verdict_bad">الأفضل تجنّبه. اطّلع على التفاصيل أدناه.</string>
+    <string name="out_of_100">/100</string>
+
+    <!-- Food -->
+    <string name="negatives">السلبيات</string>
+    <string name="positives">الإيجابيات</string>
+    <string name="additives">المضافات</string>
+    <string name="sugar">السكر</string>
+    <string name="salt">الملح</string>
+    <string name="sat_fat">الدهون المشبعة</string>
+    <string name="calories">السعرات الحرارية</string>
+    <string name="fibre">الألياف</string>
+    <string name="protein">البروتين</string>
+    <string name="organic">عضوي</string>
+    <string name="organic_yes">عضوي معتمد</string>
+    <string name="rating_excellent">كمية ممتازة</string>
+    <string name="rating_good">كمية جيدة</string>
+    <string name="rating_low_impact">تأثير منخفض</string>
+    <string name="rating_little_high">مرتفع قليلًا</string>
+    <string name="rating_too_much">كمية كبيرة جدًا</string>
+    <string name="additives_found">%1$d مضافات</string>
+    <string name="additives_none">لا توجد مضافات</string>
+    <string name="food_method">التقييم = التغذية 60%% · المضافات 30%% · عضوي 10%%. وجود مضاف عالي الخطورة يجعل التقييم 49 كحدّ أقصى.</string>
+    <string name="unit_g">%1$s غ</string>
+    <string name="unit_kcal">%1$s سعرة</string>
+
+    <!-- Cosmetics -->
+    <string name="ingredients">المكوّنات</string>
+    <string name="riskiest_first">الأخطر أولًا</string>
+    <string name="risk_high">عالية</string>
+    <string name="risk_moderate">متوسطة</string>
+    <string name="risk_low">منخفضة</string>
+    <string name="risk_safe">آمن</string>
+    <string name="cosmetic_method">يعتمد التقييم على أخطر المكوّنات في المنتج.</string>
+    <string name="no_ingredients">لا تتوفّر قائمة مكوّنات لهذا المنتج.</string>
+
+    <!-- Halal -->
+    <string name="halal_title">فحص الحلال</string>
+    <string name="halal_flags">تحقّق من هذه المكوّنات</string>
+    <string name="halal_ok">لم نجد مكوّنات غير حلال شائعة.</string>
+    <string name="halal_disclaimer">هذه ليست شهادة حلال. ابحث عن شعار الشهادة على العبوة.</string>
+
+    <!-- History -->
+    <string name="history_title">السجل</string>
+    <string name="history_empty">ستظهر هنا المنتجات التي مسحتها.</string>
+    <string name="history_average">متوسط تقييمك</string>
+    <string name="history_count">منتجات ممسوحة</string>
+    <string name="filter_all">الكل</string>
+    <string name="kind_food">غذاء</string>
+    <string name="kind_cosmetic">تجميل</string>
+
+    <string name="data_source">بيانات المنتجات: Open Food Facts وOpen Beauty Facts (ODbL).</string>
+    <string name="no_score">لا يوجد تقييم بعد</string>
+    <string name="no_score_body">لا تتوفّر بيانات غذائية أو مكوّنات كافية لتقييم هذا المنتج.</string>
+    <string name="additive_no_known_risk">لا خطر معروف</string>
+</resources>
