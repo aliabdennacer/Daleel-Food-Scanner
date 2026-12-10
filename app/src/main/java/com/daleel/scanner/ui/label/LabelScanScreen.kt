@@ -11,6 +11,7 @@ import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
+import androidx.camera.core.UseCase
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
@@ -291,18 +292,22 @@ private fun LabelCamera(imageCapture: ImageCapture) {
     DisposableEffect(lifecycleOwner) {
         val future = ProcessCameraProvider.getInstance(context)
         var provider: ProcessCameraProvider? = null
+        var bound: Array<UseCase> = emptyArray()
         future.addListener({
             val p = future.get()
             provider = p
             val preview = Preview.Builder().build().also { it.setSurfaceProvider(previewView.surfaceProvider) }
             try {
-                p.unbindAll()
-                p.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, imageCapture)
+                bound = arrayOf(preview, imageCapture)
+                p.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, *bound)
             } catch (e: Exception) {
                 // No usable camera; the user can go back.
             }
         }, ContextCompat.getMainExecutor(context))
-        onDispose { provider?.unbindAll() }
+        onDispose {
+            // Release only this screen's camera parts: another screen may already be using the camera.
+            provider?.unbind(*bound)
+        }
     }
     AndroidView(factory = { previewView }, modifier = Modifier.fillMaxSize())
 }

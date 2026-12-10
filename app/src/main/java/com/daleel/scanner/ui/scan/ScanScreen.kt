@@ -8,6 +8,7 @@ import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
+import androidx.camera.core.UseCase
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -200,6 +201,7 @@ private fun CameraPreview(
         val scanner = createProductBarcodeScanner()
         val providerFuture = ProcessCameraProvider.getInstance(context)
         var provider: ProcessCameraProvider? = null
+        var bound: Array<UseCase> = emptyArray()
 
         providerFuture.addListener({
             val p = providerFuture.get()
@@ -212,15 +214,16 @@ private fun CameraPreview(
                 if (handled.compareAndSet(false, true)) currentOnBarcode(code, currentKind)
             })
             try {
-                p.unbindAll()
-                onCamera(p.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, preview, analysis))
+                bound = arrayOf(preview, analysis)
+                onCamera(p.bindToLifecycle(lifecycleOwner, CameraSelector.DEFAULT_BACK_CAMERA, *bound))
             } catch (e: Exception) {
                 // No usable back camera; the manual entry button still works.
             }
         }, ContextCompat.getMainExecutor(context))
 
         onDispose {
-            provider?.unbindAll()
+            // Release only this screen's camera parts: another screen may already be using the camera.
+            provider?.unbind(*bound)
             scanner.close()
             executor.shutdown()
         }
